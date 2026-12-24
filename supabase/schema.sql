@@ -853,7 +853,7 @@ create policy "media: admin delete" on storage.objects for delete to authenticat
 --  >>> IMPORTANT: put YOUR email(s) in the admins insert below before running. <<<
 
 insert into public.admins (email, name)
-select 'secretary.ccvc@gmail.com', 'Club Secretary'
+select 'lukascvallnorton@gmail.com', 'Club Secretary'
 where not exists (select 1 from public.admins);
 
 -- ---- Site-wide settings -----------------------------------------------------
