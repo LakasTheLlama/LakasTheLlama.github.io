@@ -1,196 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- Register page. Content comes from the database; edit it in the admin area (/admin), not here. -->
+<html lang="en-AU">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Register – CCVC</title>
-  <link rel="icon" type="image/png" href="img/CCVC LOGO.png">
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/register.css">
+  <title>Register | Central Coast Volleyball Club</title>
+  <meta name="description" content="How to register with Central Coast Volleyball Club through Volleyball NSW.">
+  <meta name="theme-color" content="#0B1A3A">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Central Coast Volleyball Club">
+  <meta property="og:title" content="Register | Central Coast Volleyball Club">
+  <meta property="og:description" content="How to register with Central Coast Volleyball Club through Volleyball NSW.">
+  <link rel="icon" type="image/png" href="assets/img/ccvc-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/blocks.css">
+  <link rel="modulepreload" href="config.js">
+  <link rel="modulepreload" href="assets/js/data.js">
+  <link rel="modulepreload" href="assets/js/layout.js">
+  <link rel="modulepreload" href="assets/js/blocks/index.js">
+  <!-- Paint the club's saved theme colours straight away (avoids a colour flash). -->
+  <script>try{var t=JSON.parse(localStorage.getItem('ccvc:theme')||'{}'),m={primary:'--c-primary',dark:'--c-dark',accent:'--c-accent',background:'--c-bg',text:'--c-text'};for(var k in m)if(/^#[0-9a-f]{6}$/i.test(t[k]||''))document.documentElement.style.setProperty(m[k],t[k])}catch(e){}</script>
+  <script type="module" src="assets/js/page.js"></script>
 </head>
-<body class="inner-page">
-
-<div id="preloader"><div><div class="preloader-ring"></div><div class="preloader-label">CCVC</div></div></div>
-<div id="navbar-placeholder"></div>
-
-<!-- PAGE BANNER -->
-<div class="page-banner">
-  <h1><span>Register</span> with CCVC</h1>
-  <p>Join the club today. All skill levels welcome – from first-timers to experienced competitors.</p>
-</div>
-
-<!-- ═══ REGISTER MAIN ═══ -->
-<section id="register-main">
-  <div class="register-grid">
-
-    <!-- LEFT – membership options -->
-    <div>
-      <h3 style="font-size:26px;color:var(--navy);margin-bottom:24px;border-bottom:3px solid var(--gold);display:inline-block;padding-bottom:12px;">Choose Your Membership</h3>
-
-      <div class="membership-cards">
-
-        <div class="membership-card" data-type="Social">
-          <div class="mc-top">
-            <h3>Social Membership</h3>
-            <div>
-              <div class="mc-price">$TBA</div>
-              <div class="mc-sub">per season</div>
-            </div>
-          </div>
-          <p>Access to social competition games and Thursday night training. Perfect for those who want fun, regular volleyball without competitive pressure.</p>
-        </div>
-
-        <div class="membership-card" data-type="Competitive">
-          <div class="mc-badge">Most Popular</div>
-          <div class="mc-top">
-            <h3>Competitive Membership</h3>
-            <div>
-              <div class="mc-price">$TBA</div>
-              <div class="mc-sub">per season</div>
-            </div>
-          </div>
-          <p>Full access to all training sessions including ABC Grade, Scrimmage, and representative program trials. For players wanting to push their game further.</p>
-        </div>
-
-        <div class="membership-card" data-type="Junior">
-          <div class="mc-top">
-            <h3>Junior Membership</h3>
-            <div>
-              <div class="mc-price">$TBA</div>
-              <div class="mc-sub">per season</div>
-            </div>
-          </div>
-          <p>For players under 18. Includes access to junior sessions and beginner training. Parent/guardian consent required at registration.</p>
-        </div>
-
-        <div class="membership-card" data-type="Family">
-          <div class="mc-top">
-            <h3>Family Membership</h3>
-            <div>
-              <div class="mc-price">$TBA</div>
-              <div class="mc-sub">per season</div>
-            </div>
-          </div>
-          <p>Register two or more family members at a discounted combined rate. Contact us for exact pricing based on membership types.</p>
-        </div>
-
-      </div><!-- end .membership-cards -->
-
-      <!-- VNSW link -->
-      <a href="https://registration.revolutionise.com.au/volleyballnsw/register/"
-         target="_blank" rel="noopener" class="vnsw-register" style="margin-top:28px">
-        <i class="fa fa-external-link-alt"></i>
-        <div class="vr-text">
-          <span class="vr-label">Register via Volleyball NSW</span>
-          <span class="vr-sub">Official registration portal – required for all members</span>
-        </div>
-      </a>
-
-      <!-- How it works -->
-      <div style="margin-top:32px;background:var(--offwhite);border-radius:var(--radius);padding:24px 26px;border:1px solid var(--gray-light);">
-        <h4 style="color:var(--navy);margin-bottom:14px;">How Registration Works</h4>
-        <ol style="padding-left:20px;display:flex;flex-direction:column;gap:10px;">
-          <li style="font-size:15px;color:var(--text-muted);line-height:1.6;"><strong style="color:var(--text);">Choose a membership type</strong> from the options on the left.</li>
-          <li style="font-size:15px;color:var(--text-muted);line-height:1.6;"><strong style="color:var(--text);">Fill in the expression-of-interest form</strong> on the right so we know you're coming.</li>
-          <li style="font-size:15px;color:var(--text-muted);line-height:1.6;"><strong style="color:var(--text);">Complete official registration</strong> through the Volleyball NSW portal above.</li>
-          <li style="font-size:15px;color:var(--text-muted);line-height:1.6;"><strong style="color:var(--text);">Show your confirmation</strong> at your first session and get playing!</li>
-        </ol>
+<body data-page="register">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header">
+    <header class="site-header"><div class="container nav-bar"><a class="brand" href="index.html"><img src="assets/img/ccvc-logo.png" alt="Central Coast Volleyball Club - home" width="142" height="80"></a></div></header>
+  </div>
+  <main id="main" tabindex="-1" aria-busy="true">
+    <!-- Loading placeholder: replaced as soon as the page content arrives. -->
+    <div class="skeleton skeleton-hero" aria-hidden="true"></div>
+    <div class="container section" aria-hidden="true">
+      <div class="skeleton skeleton-title"></div>
+      <div class="skeleton skeleton-line"></div>
+      <div class="skeleton skeleton-line" style="width:80%"></div>
+      <div class="grid" style="margin-top:2rem"><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div></div>
+    </div>
+    <noscript>
+      <div class="container section">
+        <h1>Register</h1>
+        <p>This website needs JavaScript turned on to show the latest club information.
+           You can email us at <a href="mailto:secretary.ccvc@gmail.com">secretary.ccvc@gmail.com</a>.</p>
       </div>
-    </div>
-
-    <!-- RIGHT – expression of interest form -->
-    <div class="register-form-card">
-      <h3>Expression of Interest</h3>
-
-      <form class="register-form" id="registerForm" novalidate>
-        <input type="hidden" id="membershipType" name="membershipType">
-
-        <div class="form-row">
-          <div class="form-field">
-            <label for="rfname">First Name</label>
-            <input class="form-input" id="rfname" name="fname" type="text" placeholder="Jane" required>
-          </div>
-          <div class="form-field">
-            <label for="rlname">Last Name</label>
-            <input class="form-input" id="rlname" name="lname" type="text" placeholder="Smith" required>
-          </div>
-        </div>
-
-        <div class="form-field">
-          <label for="remail">Email Address</label>
-          <input class="form-input" id="remail" name="email" type="email" placeholder="jane@example.com" required>
-        </div>
-
-        <div class="form-field">
-          <label for="rphone">Phone Number</label>
-          <input class="form-input" id="rphone" name="phone" type="tel" placeholder="04XX XXX XXX" required>
-        </div>
-
-        <div class="form-field">
-          <label for="rdob">Date of Birth</label>
-          <input class="form-input" id="rdob" name="dob" type="date" required>
-        </div>
-
-        <div class="form-field">
-          <label for="rexp">Playing Experience</label>
-          <select class="form-input" id="rexp" name="experience" required>
-            <option value="" disabled selected>Select your level…</option>
-            <option value="none">None – complete beginner</option>
-            <option value="social">Some social / recreational play</option>
-            <option value="club">Club-level experience</option>
-            <option value="rep">State / representative level</option>
-          </select>
-        </div>
-
-        <div class="form-field">
-          <label for="rsession">Preferred Session</label>
-          <select class="form-input" id="rsession" name="session">
-            <option value="" disabled selected>Which sessions interest you?</option>
-            <option value="beginners">Beginners Training (Thu)</option>
-            <option value="abc">ABC Grade Training (Thu)</option>
-            <option value="social">Social Competition (Sun)</option>
-            <option value="scrimmage">Scrimmage (Fri)</option>
-            <option value="reps">Representative Program</option>
-            <option value="all">All / Not Sure Yet</option>
-          </select>
-        </div>
-
-        <div class="form-field">
-          <label for="rnotes">Anything else we should know? <span style="font-weight:400;color:var(--text-muted)">(optional)</span></label>
-          <textarea class="form-input textarea" id="rnotes" name="notes" placeholder="e.g. injuries, questions, returning member…" style="min-height:90px"></textarea>
-        </div>
-
-        <p class="form-note">
-          By submitting this form you consent to CCVC contacting you about membership. After submitting, please also complete the official registration via
-          <a href="https://registration.revolutionise.com.au/volleyballnsw/register/" target="_blank" rel="noopener">Volleyball NSW</a>.
-          Review our <a href="#">Terms &amp; Conditions</a> and <a href="#">Youth Policy</a> before registering a junior member.
-        </p>
-
-        <button type="submit" class="register-submit">Submit Expression of Interest</button>
-      </form>
-    </div>
-
-  </div>
-</section>
-
-<!-- ═══ STILL UNSURE CTA ═══ -->
-<section style="padding:72px 5%;background:var(--navy);text-align:center;">
-  <div class="section-header light">
-    <span class="tag">Not Sure Yet?</span>
-    <h2>Come Try a Session First</h2>
-    <p>Speak to us before committing. We're happy to let you watch or do a trial run – just <a href="contact.html" style="color:var(--gold)">get in touch</a> first so we know you're coming.</p>
-  </div>
-  <div class="flex-center flex-gap" style="margin-top:8px;">
-    <a href="contact.html" class="btn-primary">Contact Us</a>
-    <a href="play.html"    class="btn-outline">View Sessions</a>
-  </div>
-</section>
-
-<div id="footer-placeholder"></div>
-
-<script src="js/global.js"></script>
-<script src="js/register.js"></script>
+    </noscript>
+  </main>
+  <div id="site-footer"></div>
 </body>
 </html>

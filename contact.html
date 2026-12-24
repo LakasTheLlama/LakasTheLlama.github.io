@@ -1,155 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- Contact Us page. Content comes from the database; edit it in the admin area (/admin), not here. -->
+<html lang="en-AU">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact Us – CCVC</title>
-  <link rel="icon" type="image/png" href="img/CCVC LOGO.png">
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/contact.css">
+  <title>Contact Us | Central Coast Volleyball Club</title>
+  <meta name="description" content="Get in touch with Central Coast Volleyball Club - send a message or contact the committee.">
+  <meta name="theme-color" content="#0B1A3A">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Central Coast Volleyball Club">
+  <meta property="og:title" content="Contact Us | Central Coast Volleyball Club">
+  <meta property="og:description" content="Get in touch with Central Coast Volleyball Club - send a message or contact the committee.">
+  <link rel="icon" type="image/png" href="assets/img/ccvc-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/blocks.css">
+  <link rel="modulepreload" href="config.js">
+  <link rel="modulepreload" href="assets/js/data.js">
+  <link rel="modulepreload" href="assets/js/layout.js">
+  <link rel="modulepreload" href="assets/js/blocks/index.js">
+  <!-- Paint the club's saved theme colours straight away (avoids a colour flash). -->
+  <script>try{var t=JSON.parse(localStorage.getItem('ccvc:theme')||'{}'),m={primary:'--c-primary',dark:'--c-dark',accent:'--c-accent',background:'--c-bg',text:'--c-text'};for(var k in m)if(/^#[0-9a-f]{6}$/i.test(t[k]||''))document.documentElement.style.setProperty(m[k],t[k])}catch(e){}</script>
+  <script type="module" src="assets/js/page.js"></script>
 </head>
-<body class="inner-page">
-
-<div id="preloader"><div><div class="preloader-ring"></div><div class="preloader-label">CCVC</div></div></div>
-<div id="navbar-placeholder"></div>
-
-<!-- PAGE BANNER -->
-<div class="page-banner">
-  <h1>Contact <span>Us</span></h1>
-  <p>Any enquiries? Reach us through the form, our socials, or via email.</p>
-</div>
-
-<!-- ═══ CONTACT MAIN ═══ -->
-<section id="contact-main">
-  <div class="contact-grid">
-
-    <!-- FORM -->
-    <div class="contact-form-card">
-      <h3>Send a Message</h3>
-      <div class="form-success" id="formSuccess">
-        <i class="fa fa-check-circle"></i> Message sent! We'll get back to you soon.
-      </div>
-      <form class="contact-form" id="contactForm" novalidate>
-        <div class="form-row">
-          <div class="form-field">
-            <label for="fname">First Name</label>
-            <input class="form-input" id="fname" name="fname" type="text" placeholder="Jane" required>
-          </div>
-          <div class="form-field">
-            <label for="lname">Last Name</label>
-            <input class="form-input" id="lname" name="lname" type="text" placeholder="Smith" required>
-          </div>
-        </div>
-        <div class="form-field">
-          <label for="email">Email Address</label>
-          <input class="form-input" id="email" name="email" type="email" placeholder="jane@example.com" required>
-        </div>
-        <div class="form-field">
-          <label for="phone">Phone Number <span style="font-weight:400;color:var(--text-muted)">(optional)</span></label>
-          <input class="form-input" id="phone" name="phone" type="tel" placeholder="04XX XXX XXX">
-        </div>
-        <div class="form-field">
-          <label for="subject">Subject</label>
-          <input class="form-input" id="subject" name="subject" type="text" placeholder="e.g. Registration enquiry" required>
-        </div>
-        <div class="form-field">
-          <label for="message">Message</label>
-          <textarea class="form-input textarea" id="message" name="message" placeholder="How can we help?" required></textarea>
-        </div>
-        <button type="submit" class="submit-btn">Send Message <i class="fa fa-paper-plane"></i></button>
-      </form>
-    </div>
-
-    <!-- SIDEBAR -->
-    <div class="contact-sidebar">
-
-      <a href="mailto:secretary.ccvc@gmail.com" class="contact-channel ch-email">
-        <div class="ch-icon"><i class="fa fa-envelope"></i></div>
-        <div class="ch-text">
-          <span class="ch-label">Email</span>
-          <span class="ch-value">secretary.ccvc@gmail.com</span>
-        </div>
-      </a>
-
-      <a href="https://instagram.com/YOURPAGE" target="_blank" rel="noopener" class="contact-channel ch-instagram">
-        <div class="ch-icon"><i class="fab fa-instagram"></i></div>
-        <div class="ch-text">
-          <span class="ch-label">Instagram</span>
-          <span class="ch-value">@ccvc_volleyball</span>
-        </div>
-      </a>
-
-      <a href="https://facebook.com/YOURPAGE" target="_blank" rel="noopener" class="contact-channel ch-facebook">
-        <div class="ch-icon"><i class="fab fa-facebook"></i></div>
-        <div class="ch-text">
-          <span class="ch-label">Facebook</span>
-          <span class="ch-value">Central Coast Volleyball Club</span>
-        </div>
-      </a>
-
-      <!-- Quick info card -->
-      <div style="background:var(--offwhite);border:1px solid var(--gray-light);border-radius:var(--radius);padding:22px 24px;margin-top:4px;">
-        <h4 style="color:var(--navy);margin-bottom:12px;font-size:18px;">Response Times</h4>
-        <p style="font-size:14px;line-height:1.7;">We aim to respond to all messages within <strong>2 business days</strong>. For urgent matters please reach out via Instagram or Facebook.</p>
-        <p style="font-size:14px;line-height:1.7;margin-top:8px;">Please be respectful – our team are volunteers giving their time to keep the club running.</p>
-      </div>
-
-    </div>
+<body data-page="contact">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header">
+    <header class="site-header"><div class="container nav-bar"><a class="brand" href="index.html"><img src="assets/img/ccvc-logo.png" alt="Central Coast Volleyball Club - home" width="142" height="80"></a></div></header>
   </div>
-</section>
-
-<!-- ═══ TEAM SECTION ═══ -->
-<section id="team-section">
-  <div class="container">
-    <div class="section-header">
-      <span class="tag">Committee</span>
-      <h2>Want to Talk Directly?</h2>
-      <p>Please respect our team – we may not always be available to answer straight away.</p>
+  <main id="main" tabindex="-1" aria-busy="true">
+    <!-- Loading placeholder: replaced as soon as the page content arrives. -->
+    <div class="skeleton skeleton-hero" aria-hidden="true"></div>
+    <div class="container section" aria-hidden="true">
+      <div class="skeleton skeleton-title"></div>
+      <div class="skeleton skeleton-line"></div>
+      <div class="skeleton skeleton-line" style="width:80%"></div>
+      <div class="grid" style="margin-top:2rem"><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div></div>
     </div>
-    <div class="team-grid">
-
-      <div class="team-card">
-        <div class="team-avatar-wrap">
-          <img src="img/team/team3.jpg" alt="Elizabeth Meyer"
-               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="team-avatar-placeholder" style="display:none"><i class="fa fa-user"></i></div>
-        </div>
-        <h4>Elizabeth Meyer</h4>
-        <div class="role">President</div>
-        <a href="tel:0400000000" class="phone"><i class="fa fa-phone"></i> 0400 000 000</a>
+    <noscript>
+      <div class="container section">
+        <h1>Contact Us</h1>
+        <p>This website needs JavaScript turned on to show the latest club information.
+           You can email us at <a href="mailto:secretary.ccvc@gmail.com">secretary.ccvc@gmail.com</a>.</p>
       </div>
-
-      <div class="team-card">
-        <div class="team-avatar-wrap">
-          <img src="img/team/team1.jpg" alt="Lukas Cedervall Norton"
-               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="team-avatar-placeholder" style="display:none"><i class="fa fa-user"></i></div>
-        </div>
-        <h4>Lukas Cedervall Norton</h4>
-        <div class="role">Vice-President</div>
-        <a href="tel:0400000000" class="phone"><i class="fa fa-phone"></i> 0400 000 000</a>
-      </div>
-
-      <div class="team-card">
-        <div class="team-avatar-wrap">
-          <img src="img/team/team2.jpg" alt="Steven Hunter"
-               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="team-avatar-placeholder" style="display:none"><i class="fa fa-user"></i></div>
-        </div>
-        <h4>Steven Hunter</h4>
-        <div class="role">Treasurer</div>
-        <a href="tel:0400000000" class="phone"><i class="fa fa-phone"></i> 0400 000 000</a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<div id="footer-placeholder"></div>
-
-<script src="js/global.js"></script>
-<script src="js/contact.js"></script>
+    </noscript>
+  </main>
+  <div id="site-footer"></div>
 </body>
 </html>

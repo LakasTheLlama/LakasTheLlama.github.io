@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- CCVC admin area. Sign in with an email on the admin list. See ADMIN-GUIDE.md. -->
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Only our own scripts and the pinned libraries from jsDelivr may run here. -->
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>CCVC Admin</title>
+  <meta name="theme-color" content="#0B1A3A">
+  <link rel="icon" type="image/png" href="../assets/img/ccvc-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="modulepreload" href="../config.js">
+  <link rel="modulepreload" href="../assets/js/admin/api.js">
+  <link rel="modulepreload" href="../assets/js/admin/ui.js">
+  <script type="module" src="../assets/js/admin/app.js"></script>
+</head>
+<body class="admin">
+  <div id="admin-root" aria-busy="true">
+    <p class="admin-loading" role="status"><span class="spinner" aria-hidden="true"></span>Loading the admin area…</p>
+  </div>
+  <noscript><p class="admin-loading">The admin area needs JavaScript turned on.</p></noscript>
+</body>
+</html>

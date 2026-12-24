@@ -1,146 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- Ways to Play page. Content comes from the database; edit it in the admin area (/admin), not here. -->
+<html lang="en-AU">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Play – CCVC</title>
-  <link rel="icon" type="image/png" href="img/CCVC LOGO.png">
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/play.css">
+  <title>Ways to Play | Central Coast Volleyball Club</title>
+  <meta name="description" content="Weekly timetable of CCVC training sessions, social competition and representative games.">
+  <meta name="theme-color" content="#0B1A3A">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Central Coast Volleyball Club">
+  <meta property="og:title" content="Ways to Play | Central Coast Volleyball Club">
+  <meta property="og:description" content="Weekly timetable of CCVC training sessions, social competition and representative games.">
+  <link rel="icon" type="image/png" href="assets/img/ccvc-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/blocks.css">
+  <link rel="modulepreload" href="config.js">
+  <link rel="modulepreload" href="assets/js/data.js">
+  <link rel="modulepreload" href="assets/js/layout.js">
+  <link rel="modulepreload" href="assets/js/blocks/index.js">
+  <!-- Paint the club's saved theme colours straight away (avoids a colour flash). -->
+  <script>try{var t=JSON.parse(localStorage.getItem('ccvc:theme')||'{}'),m={primary:'--c-primary',dark:'--c-dark',accent:'--c-accent',background:'--c-bg',text:'--c-text'};for(var k in m)if(/^#[0-9a-f]{6}$/i.test(t[k]||''))document.documentElement.style.setProperty(m[k],t[k])}catch(e){}</script>
+  <script type="module" src="assets/js/page.js"></script>
 </head>
-<body class="inner-page">
-
-<div id="preloader"><div><div class="preloader-ring"></div><div class="preloader-label">CCVC</div></div></div>
-<div id="navbar-placeholder"></div>
-
-<!-- PAGE BANNER -->
-<div class="page-banner">
-  <h1>Ways to <span>Play</span></h1>
-  <p>All sessions, all levels – find your place at CCVC.</p>
-</div>
-
-<!-- ═══ WEEKLY TIMETABLE ═══ -->
-<section id="timetable" style="margin-top: 110px; width:100vw">
-		
-  <div class="container";>
-
-    <div id="reg-warning" class="reg-warning">
-      <h1 style="color: white;"> 
-        You must be registered with our club to step onto the court.
-      </h1>
-      <a href="register.html" class="registration-button">
-        Registration
-      </a>
-      <h5 style="color: white;"> 
-        Otherwise: click anywhere to view timetable.
-      </h5>
-      
+<body data-page="play">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header">
+    <header class="site-header"><div class="container nav-bar"><a class="brand" href="index.html"><img src="assets/img/ccvc-logo.png" alt="Central Coast Volleyball Club - home" width="142" height="80"></a></div></header>
+  </div>
+  <main id="main" tabindex="-1" aria-busy="true">
+    <!-- Loading placeholder: replaced as soon as the page content arrives. -->
+    <div class="skeleton skeleton-hero" aria-hidden="true"></div>
+    <div class="container section" aria-hidden="true">
+      <div class="skeleton skeleton-title"></div>
+      <div class="skeleton skeleton-line"></div>
+      <div class="skeleton skeleton-line" style="width:80%"></div>
+      <div class="grid" style="margin-top:2rem"><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div></div>
     </div>
-          
-    <div class="timetable-header">
-        <button class="week-nav" id="prevWeek"> < </button>
-        <h3 class="week-display" id="weekDisplay"></h3>
-        <button class="week-nav" id="nextWeek"> > </button>
-    </div>
-    
-    <div id="timetable-wrapper" class="timetable-wrapper">
-        <table class="timetable-grid">
-            <thead>
-                <tr>
-                    <th class="time-column">Time</th>
-                    <th>Mon</th>
-                    <th>Tue</th>
-                    <th>Wed</th>
-                    <th>Thu</th>
-                    <th>Fri</th>
-                    <th>Sat</th>
-                    <th>Sun</th>
-                </tr>
-            </thead>
-            <tbody id="timetableBody">
-                <!-- Timetable will be populated by JavaScript -->
-            </tbody>
-          </table>
-        <div id="eventLayer"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ SESSION DETAILS ═══ -->
-
-<section id="womens" class="play-section">
-  <div class="play-dropdown band-gold">
-    <span class="play-arrow">&#9660;</span>
-    <h2>Women's &amp; Girls Representatives</h2>
-  </div>
-  <div class="play-info">
-    <h3>Representative volleyball for women and girls competing at state level. Contact us for current season details.</h3>
-    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3331.551025689162!2d151.35005567707748!3d-33.3827856734164!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6b72cb1859ee7e87%3A0x4a1f491559253c56!2sNiagara%20Park%20Stadium!5e0!3m2!1sen!2sau!4v1771737020252!5m2!1sen!2sau" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Niagara Park Stadium"></iframe>
-  </div>
-</section>
-
-<section id="mens" class="play-section">
-  <div class="play-dropdown band-blue">
-    <span class="play-arrow">&#9660;</span>
-    <h2>Men's &amp; Boys Representatives</h2>
-  </div>
-  <div class="play-info">
-    <h3>Sydney Volleyball League – Men's Division 2. Saturdays at Sydney Olympic Park during Season 2026.</h3>
-    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3331.551025689162!2d151.35005567707748!3d-33.3827856734164!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6b72cb1859ee7e87%3A0x4a1f491559253c56!2sNiagara%20Park%20Stadium!5e0!3m2!1sen!2sau!4v1771737020252!5m2!1sen!2sau" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Niagara Park Stadium"></iframe>
-  </div>
-</section>
-
-<section id="beginner" class="play-section">
-  <div class="play-dropdown band-gold">
-    <span class="play-arrow">&#9660;</span>
-    <h2>Beginners Training</h2>
-  </div>
-  <div class="play-info">
-    <h3>Never played volleyball? Come along on a Thursday evening. Our coaches will guide you through the basics in a welcoming, low-pressure environment.</h3>
-    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3331.551025689162!2d151.35005567707748!3d-33.3827856734164!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6b72cb1859ee7e87%3A0x4a1f491559253c56!2sNiagara%20Park%20Stadium!5e0!3m2!1sen!2sau!4v1771737020252!5m2!1sen!2sau" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Niagara Park Stadium"></iframe>
-  </div>
-</section>
-
-<section id="abc" class="play-section">
-  <div class="play-dropdown band-blue">
-    <span class="play-arrow">&#9660;</span>
-    <h2>ABC Grade Training</h2>
-  </div>
-  <div class="play-info">
-    <h3>Join us Thursday nights at Niagara Park Stadium for social mixed training. From first-time players to experienced ones – skills training and games for all levels.</h3>
-    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3331.551025689162!2d151.35005567707748!3d-33.3827856734164!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6b72cb1859ee7e87%3A0x4a1f491559253c56!2sNiagara%20Park%20Stadium!5e0!3m2!1sen!2sau!4v1771737020252!5m2!1sen!2sau" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Niagara Park Stadium"></iframe>
-  </div>
-</section>
-
-<section id="scrimmage" class="play-section">
-  <div class="play-dropdown band-gold">
-    <span class="play-arrow">&#9660;</span>
-    <h2>Scrimmage Training</h2>
-  </div>
-  <div class="play-info">
-    <h3>High-intensity scrimmage sessions for players looking to sharpen their competitive skills. Friday evenings at Niagara Park.</h3>
-    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3331.551025689162!2d151.35005567707748!3d-33.3827856734164!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6b72cb1859ee7e87%3A0x4a1f491559253c56!2sNiagara%20Park%20Stadium!5e0!3m2!1sen!2sau!4v1771737020252!5m2!1sen!2sau" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Niagara Park Stadium"></iframe>
-  </div>
-</section>
-
-<section id="social" class="play-section">
-  <div class="play-dropdown band-blue">
-    <span class="play-arrow">&#9660;</span>
-    <h2>Social Competition</h2>
-  </div>
-  <div class="play-info">
-    <h3>Sunday social competition at Terrigal / Guzman y Gomez Stadium. Fun, friendly games for all skill levels. Check the home page timetable for weekly matchups.</h3>
-    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3329.313774981068!2d151.41967359308566!3d-33.44113080478988!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6b72c9f9db226a9d%3A0xeedb8ff9be7652d1!2sGuzman%20y%20Gomez%20Stadium!5e0!3m2!1sen!2sau!4v1771737244947!5m2!1sen!2sau" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Guzman y Gomez Stadium"></iframe>
-  </div>
-</section>
-
-<div class="play-end-spacer"></div>
-<div id="footer-placeholder"></div>
-
-<script src="js/global.js"></script>
-<script src="js/timetable.js"></script>
-<script src="js/play.js"></script>
+    <noscript>
+      <div class="container section">
+        <h1>Ways to Play</h1>
+        <p>This website needs JavaScript turned on to show the latest club information.
+           You can email us at <a href="mailto:secretary.ccvc@gmail.com">secretary.ccvc@gmail.com</a>.</p>
+      </div>
+    </noscript>
+  </main>
+  <div id="site-footer"></div>
 </body>
 </html>

@@ -1,222 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- Central Coast Volleyball Club page. Content comes from the database; edit it in the admin area (/admin), not here. -->
+<html lang="en-AU">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Central Coast Volleyball Club</title>
-  <meta name="description" content="Central Coast Volleyball Club – More than just a club.">
-  <link rel="icon" type="image/png" href="img/CCVC LOGO.png">
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/index.css">
+  <meta name="description" content="Central Coast Volleyball Club (CCVC) - a Volleyball NSW-affiliated, not-for-profit club for all levels, from beginners to representatives.">
+  <meta name="theme-color" content="#0B1A3A">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Central Coast Volleyball Club">
+  <meta property="og:title" content="Central Coast Volleyball Club">
+  <meta property="og:description" content="Central Coast Volleyball Club (CCVC) - a Volleyball NSW-affiliated, not-for-profit club for all levels, from beginners to representatives.">
+  <link rel="icon" type="image/png" href="assets/img/ccvc-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/blocks.css">
+  <link rel="modulepreload" href="config.js">
+  <link rel="modulepreload" href="assets/js/data.js">
+  <link rel="modulepreload" href="assets/js/layout.js">
+  <link rel="modulepreload" href="assets/js/blocks/index.js">
+  <!-- Paint the club's saved theme colours straight away (avoids a colour flash). -->
+  <script>try{var t=JSON.parse(localStorage.getItem('ccvc:theme')||'{}'),m={primary:'--c-primary',dark:'--c-dark',accent:'--c-accent',background:'--c-bg',text:'--c-text'};for(var k in m)if(/^#[0-9a-f]{6}$/i.test(t[k]||''))document.documentElement.style.setProperty(m[k],t[k])}catch(e){}</script>
+  <script type="module" src="assets/js/page.js"></script>
 </head>
-<body>
-
-<div id="preloader">
-  <div><div class="preloader-ring"></div><div class="preloader-label">CCVC</div></div>
-</div>
-
-<div id="navbar-placeholder"></div>
-
-<!-- NOTICE TICKER -->
-<div id="notices">
-  <div class="notice-ticker">
-    <div class="notice-label"><i class="fa fa-bullhorn"></i> Club News</div>
-    <div class="notice-track-wrap">
-      <div class="notice-track">
-        <span class="notice-item"><i class="fa fa-volleyball-ball"></i> Season 2026 underway – Men's Div 2 playing Saturdays at Sydney Olympic Park</span>
-        <span class="notice-item"><i class="fa fa-star"></i> Registration open for all sessions – join us today!</span>
-        <span class="notice-item"><i class="fa fa-shirt"></i> Club merch orders open – hoodie + bottle available</span>
-        <span class="notice-item"><i class="fa fa-calendar"></i> Next game: Round 3 – Sat 30 May vs Sydney South West VC · 14:00</span>
-        <span class="notice-item"><i class="fa fa-trophy"></i> Beginners training every Thursday at Niagara Park Stadium</span>
-        <span class="notice-item"><i class="fa fa-volleyball-ball"></i> Season 2026 underway – Men's Div 2 playing Saturdays at Sydney Olympic Park</span>
-        <span class="notice-item"><i class="fa fa-star"></i> Registration open for all sessions – join us today!</span>
-        <span class="notice-item"><i class="fa fa-shirt"></i> Club merch orders open – hoodie + bottle available</span>
-        <span class="notice-item"><i class="fa fa-calendar"></i> Next game: Round 3 – Sat 30 May vs Sydney South West VC · 14:00</span>
-        <span class="notice-item"><i class="fa fa-trophy"></i> Beginners training every Thursday at Niagara Park Stadium</span>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header">
+    <header class="site-header"><div class="container nav-bar"><a class="brand" href="index.html"><img src="assets/img/ccvc-logo.png" alt="Central Coast Volleyball Club - home" width="142" height="80"></a></div></header>
+  </div>
+  <main id="main" tabindex="-1" aria-busy="true">
+    <!-- Loading placeholder: replaced as soon as the page content arrives. -->
+    <div class="skeleton skeleton-hero" aria-hidden="true"></div>
+    <div class="container section" aria-hidden="true">
+      <div class="skeleton skeleton-title"></div>
+      <div class="skeleton skeleton-line"></div>
+      <div class="skeleton skeleton-line" style="width:80%"></div>
+      <div class="grid" style="margin-top:2rem"><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div></div>
+    </div>
+    <noscript>
+      <div class="container section">
+        <h1>Central Coast Volleyball Club</h1>
+        <p>This website needs JavaScript turned on to show the latest club information.
+           You can email us at <a href="mailto:secretary.ccvc@gmail.com">secretary.ccvc@gmail.com</a>.</p>
       </div>
-    </div>
-  </div>
-</div>
-
-<!-- HERO -->
-<header id="hero">
-  <div class="hero-stripes"></div>
-  <div class="hero-ball"></div>
-  <p class="eyebrow">Central Coast, NSW</p>
-  <h1>Central Coast<br><span>Volleyball</span><br>Club</h1>
-  <p class="hero-sub">More than just a club. From beginners to representatives – there's a place for you at CCVC.</p>
-  <div class="hero-btns">
-    <a href="register.html" class="btn-primary">Register Now</a>
-    <a href="play.html" class="btn-outline">View Sessions</a>
-  </div>
-  <div class="hero-stats">
-    <div class="hero-stat"><div class="num">15+</div><div class="lbl">Sessions / Week</div></div>
-    <div class="hero-stat"><div class="num">200+</div><div class="lbl">Members</div></div>
-    <div class="hero-stat"><div class="num">All</div><div class="lbl">Skill Levels</div></div>
-  </div>
-</header>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="about-grid">
-    <div class="about-text">
-      <h2>Who <span>We Are</span></h2>
-      <p>Central Coast Volleyball Club Inc (CCVC) is located between Sydney and Newcastle in NSW. We are a Volleyball NSW-affiliated, not-for-profit club catering to all levels of ability.</p>
-      <p>Whether you're looking to play at a competitive level or simply want a fun way to keep fit and make new friends, come see us. CCVC provides opportunities for everyone to enjoy sport, learn new skills, and compete fairly.</p>
-      <a href="play.html" class="btn-primary" style="margin-top:12px">Explore Sessions <i class="fa fa-arrow-right"></i></a>
-    </div>
-    <div class="about-img-wrap">
-      <div class="accent-box"></div>
-      <div class="about-placeholder"><i class="fa fa-volleyball-ball"></i></div>
-    </div>
-  </div>
-</section>
-
-<!-- LIVE DRAWS -->
-<section id="draws">
-  <div class="container">
-    <div data-draws-widget
-         data-url="https://www.volleyballnsw.com.au/games/team/26016/411673"
-         data-title="SVL – Men's Division 2 · 2026">
-    </div>
-  </div>
-</section>
-
-<!-- SOCIAL COMP TIMETABLE -->
-<section id="social-timetable">
-  <div class="container">
-    <div class="section-header">
-      <span class="tag">Schedule</span>
-      <h2>Social Comp Games</h2>
-    </div>
-    <div class="tt-controls">
-      <button class="tt-week-btn" id="prevWeek" aria-label="Previous week">&#8249;</button>
-      <div id="dateTitle">Loading…</div>
-      <button class="tt-week-btn" id="nextWeek" aria-label="Next week">&#8250;</button>
-    </div>
-    <div class="st-wrap">
-      <div class="tt-wrap">
-        <table id="schedule" class="tt-table">
-          <colgroup><col style="width:110px"><col><col><col></colgroup>
-          <thead>
-            <tr><th></th><th>Court 1</th><th>Court 2</th><th>Court 3</th></tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SESSIONS -->
-<section id="sessions">
-  <div class="container">
-    <div class="section-header light">
-      <span class="tag">Get Involved</span>
-      <h2>Ways to Play</h2>
-    </div>
-    <div class="sessions-grid">
-      <div class="session-card">
-        <div class="sc-head"><div class="sc-dot gold"></div><h3>Women's &amp; Girls Reps</h3></div>
-        <div class="sc-body"><p>Representative volleyball for women and girls. Compete at state level.</p>
-          <div class="sc-meta"><span><i class="fa fa-map-marker-alt"></i> Niagara Park Stadium</span><span><i class="fa fa-calendar"></i> Mondays</span></div></div>
-      </div>
-      <div class="session-card">
-        <div class="sc-head"><div class="sc-dot blue"></div><h3>Men's &amp; Boys Reps</h3></div>
-        <div class="sc-body"><p>Representative volleyball competing in the Sydney Volleyball League and state comps.</p>
-          <div class="sc-meta"><span><i class="fa fa-map-marker-alt"></i> Sydney Olympic Park</span><span><i class="fa fa-calendar"></i> Saturdays – Season 2026</span></div></div>
-      </div>
-      <div class="session-card">
-        <div class="sc-head"><div class="sc-dot gold"></div><h3>Beginners Training</h3></div>
-        <div class="sc-body"><p>Never played? Our coaches teach fundamentals in a friendly environment.</p>
-          <div class="sc-meta"><span><i class="fa fa-map-marker-alt"></i> Niagara Park Stadium</span><span><i class="fa fa-calendar"></i> Thursdays 5:30 PM</span></div></div>
-      </div>
-      <div class="session-card">
-        <div class="sc-head"><div class="sc-dot blue"></div><h3>ABC Grade Training</h3></div>
-        <div class="sc-body"><p>Thursday night social mixed training for all levels. Skills + games for everyone!</p>
-          <div class="sc-meta"><span><i class="fa fa-map-marker-alt"></i> Niagara Park Stadium</span><span><i class="fa fa-calendar"></i> Thursdays 7:00 PM</span></div></div>
-      </div>
-      <div class="session-card">
-        <div class="sc-head"><div class="sc-dot gold"></div><h3>Scrimmage Training</h3></div>
-        <div class="sc-body"><p>High-intensity match-play to sharpen your competitive edge.</p>
-          <div class="sc-meta"><span><i class="fa fa-map-marker-alt"></i> Niagara Park Stadium</span><span><i class="fa fa-calendar"></i> Fridays 7:00 PM</span></div></div>
-      </div>
-      <div class="session-card">
-        <div class="sc-head"><div class="sc-dot blue"></div><h3>Social Competition</h3></div>
-        <div class="sc-body"><p>Fun, friendly volleyball without the full rep commitment.</p>
-          <div class="sc-meta"><span><i class="fa fa-map-marker-alt"></i> Terrigal Stadium</span><span><i class="fa fa-calendar"></i> Sundays – see schedule</span></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- MEDIA REEL -->
-<section id="media">
-  <div class="container">
-    <div class="section-header">
-      <span class="tag">Media</span>
-      <h2>Highlights &amp; Gallery</h2>
-    </div>
-    <div class="media-tabs">
-      <button class="media-tab active" data-tab="all">All</button>
-      <button class="media-tab" data-tab="highlights">Match Highlights</button>
-      <button class="media-tab" data-tab="training">Training</button>
-      <button class="media-tab" data-tab="social">Club Social</button>
-    </div>
-    <div class="media-grid" id="mediaGrid"></div>
-    <div class="text-center" style="margin-top:32px">
-      <a href="https://www.youtube.com/@YOURCHANNEL" target="_blank" rel="noopener" class="btn-primary">
-        <i class="fab fa-youtube"></i> Subscribe on YouTube
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- SOCIALS -->
-<section id="socials">
-  <div class="container">
-    <div class="section-header"><span class="tag">Follow Us</span><h2>Find Us Online</h2></div>
-    <div class="socials-grid">
-      <a href="https://www.youtube.com/@YOURCHANNEL" target="_blank" rel="noopener" class="social-card sc-yt"><i class="fab fa-youtube"></i><div class="sc-name">YouTube</div><div class="sc-desc">Match Highlights &amp; Training</div></a>
-      <a href="https://instagram.com/YOURPAGE" target="_blank" rel="noopener" class="social-card sc-ig"><i class="fab fa-instagram"></i><div class="sc-name">Instagram</div><div class="sc-desc">Daily Club Updates</div></a>
-      <a href="https://facebook.com/YOURPAGE" target="_blank" rel="noopener" class="social-card sc-fb"><i class="fab fa-facebook"></i><div class="sc-name">Facebook</div><div class="sc-desc">Indoor Volleyball Community</div></a>
-      <a href="https://facebook.com/YOURPAGE" target="_blank" rel="noopener" class="social-card sc-fb2"><i class="fab fa-facebook"></i><div class="sc-name">Facebook</div><div class="sc-desc">Beach Volleyball Community</div></a>
-      <a href="#" class="social-card sc-wa"><i class="fab fa-whatsapp"></i><div class="sc-name">WhatsApp</div><div class="sc-desc">Main Messaging Platform</div></a>
-    </div>
-  </div>
-</section>
-
-<!-- SPONSORS -->
-<section id="sponsors">
-  <div class="container">
-    <div class="section-header"><span class="tag">Partners</span><h2>Brought to You By</h2></div>
-    <div class="sponsors-row">
-      <img src="img/VNSW.png" alt="Volleyball NSW" class="sponsor-logo" style="scale: 2;">
-      <img src="img/clothLogo.png" alt="Clothing Brand" class="sponsor-logo" style="scale: 2.5;">
-      <div class="sponsor-placeholder">Your Logo Here</div>
-      <div class="sponsor-placeholder">Your Logo Here</div>
-    </div>
-  </div>
-</section>
-
-<!-- REGISTER CTA -->
-<section id="register-cta">
-  <h2>Ready to Play?</h2>
-  <p>Join the CCVC family today. All skill levels welcome.</p>
-  <div class="hero-btns">
-    <a href="register.html" class="btn-primary">Register Now</a>
-    <a href="contact.html" class="btn-outline">Get in Touch</a>
-  </div>
-</section>
-
-<div id="footer-placeholder"></div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
-<script src="js/global.js"></script>
-<script src="js/draws.js"></script>
-<script src="js/socialTable.js"></script>
-<script src="js/index.js"></script>
+    </noscript>
+  </main>
+  <div id="site-footer"></div>
 </body>
 </html>
