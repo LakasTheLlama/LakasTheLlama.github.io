@@ -1,153 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- Club Merch page. Content comes from the database; edit it in the admin area (/admin), not here. -->
+<html lang="en-AU">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Merch – CCVC</title>
-  <link rel="icon" type="image/png" href="img/CCVC LOGO.png">
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/merch.css">
+  <title>Club Merch | Central Coast Volleyball Club</title>
+  <meta name="description" content="Order CCVC hoodies, bottles and club gear. Member and public prices.">
+  <meta name="theme-color" content="#0B1A3A">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Central Coast Volleyball Club">
+  <meta property="og:title" content="Club Merch | Central Coast Volleyball Club">
+  <meta property="og:description" content="Order CCVC hoodies, bottles and club gear. Member and public prices.">
+  <link rel="icon" type="image/png" href="assets/img/ccvc-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/blocks.css">
+  <link rel="modulepreload" href="config.js">
+  <link rel="modulepreload" href="assets/js/data.js">
+  <link rel="modulepreload" href="assets/js/layout.js">
+  <link rel="modulepreload" href="assets/js/blocks/index.js">
+  <!-- Paint the club's saved theme colours straight away (avoids a colour flash). -->
+  <script>try{var t=JSON.parse(localStorage.getItem('ccvc:theme')||'{}'),m={primary:'--c-primary',dark:'--c-dark',accent:'--c-accent',background:'--c-bg',text:'--c-text'};for(var k in m)if(/^#[0-9a-f]{6}$/i.test(t[k]||''))document.documentElement.style.setProperty(m[k],t[k])}catch(e){}</script>
+  <script type="module" src="assets/js/page.js"></script>
 </head>
-<body class="inner-page">
-
-<div id="preloader"><div><div class="preloader-ring"></div><div class="preloader-label">CCVC</div></div></div>
-<div id="navbar-placeholder"></div>
-
-<!-- PAGE BANNER -->
-<div class="page-banner">
-  <h1>Club <span>Merch</span></h1>
-  <p>Rep your club. Orders are placed in bulk – submit a request and we'll be in touch.</p>
-</div>
-
-<!-- ═══ MERCH GRID + DETAIL PANEL ═══ -->
-<div id="merch-section">
-
-  <!-- PRODUCT GRID -->
-  <div class="product-grid">
-
-    <div class="product-card"
-         data-image="img/merchandise/shirt.jpg"
-         data-title="CCVC Hoodie"
-         data-description="Rep Gear – warm, comfortable CCVC branded hoodie."
-         data-price-member="$70.00"
-         data-price-public="$80.00">
-      <div class="detail-img-placeholder" style="aspect-ratio:1/1">
-        <i class="fa fa-shirt fa-2x" style="color:var(--gray)"></i>
-      </div>
-      <div class="product-info">
-        <h3>CCVC Hoodie</h3>
-        <p class="prod-desc">Rep Gear</p>
-        <p class="prod-price">Members: <span>$70.00</span></p>
-        <p class="prod-price">Public:  <span>$80.00</span></p>
-      </div>
-    </div>
-
-    <div class="product-card"
-         data-image="img/merchandise/bottle.jpg"
-         data-title="Bottle – Blue"
-         data-description="CCVC branded insulated water bottle – keeps drinks cold for 24 hrs."
-         data-price-member="$40.00"
-         data-price-public="$50.00">
-      <div class="detail-img-placeholder" style="aspect-ratio:1/1">
-        <i class="fa fa-bottle-water fa-2x" style="color:var(--gray)"></i>
-      </div>
-      <div class="product-info">
-        <h3>Bottle – Blue</h3>
-        <p class="prod-desc">Rep Gear</p>
-        <p class="prod-price">Members: <span>$40.00</span></p>
-        <p class="prod-price">Public:  <span>$50.00</span></p>
-      </div>
-    </div>
-
-    <!-- Add more product cards here following the same pattern -->
-
-  </div><!-- end .product-grid -->
-
-  <!-- DETAIL PANEL (slides in from right) -->
-  <div class="detail-panel" id="detailPanel">
-    <button class="detail-close" id="detailClose" aria-label="Close">&times;</button>
-
-    <img id="detailImg" src="" alt="Product image" class="detail-img"
-         onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-    <div class="detail-img-placeholder" id="detailImgPlaceholder" style="display:none">
-      <i class="fa fa-shirt fa-3x" style="color:var(--gray)"></i>
-    </div>
-
-    <h2 class="detail-title" id="detailTitle"></h2>
-    <p  class="detail-desc"  id="detailDesc"></p>
-
-    <div class="detail-prices">
-      <p class="detail-price"><strong>Members:</strong> <span id="detailPriceMember"></span></p>
-      <p class="detail-price"><strong>Public:</strong>  <span id="detailPricePublic"></span></p>
-    </div>
-
-    <button class="request-btn" id="requestBtn">
-      <i class="fa fa-shopping-bag"></i> Request Item
-    </button>
+<body data-page="merch">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header">
+    <header class="site-header"><div class="container nav-bar"><a class="brand" href="index.html"><img src="assets/img/ccvc-logo.png" alt="Central Coast Volleyball Club - home" width="142" height="80"></a></div></header>
   </div>
-
-</div><!-- end #merch-section -->
-
-<!-- ═══ REQUEST MODAL ═══ -->
-<div class="modal-overlay" id="requestModal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
-  <div class="modal-box">
-    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
-    <h3 id="modalHeading">Request Merch</h3>
-    <h5 id="modalProductTitle" style="color:var(--gold);margin-bottom:4px;"></h5>
-    <h5>Orders are placed in bulk once enough requests come in. We'll contact you with updates and arrange payment when the order is ready.</h5>
-
-    <form class="modal-form" id="requestForm" novalidate>
-      <input type="hidden" id="selectedSize" name="size">
-
-      <input class="form-input" style="background:transparent;border:2px solid rgba(255,255,255,.35);color:#fff;"
-             type="text" name="name" placeholder="Full Name" required>
-
-      <input class="form-input" style="background:transparent;border:2px solid rgba(255,255,255,.35);color:#fff;"
-             type="email" name="email" placeholder="Email Address" required>
-
-      <input class="form-input" style="background:transparent;border:2px solid rgba(255,255,255,.35);color:#fff;"
-             type="tel" name="phone" placeholder="Phone Number" required>
-
-      <!-- Size picker -->
-      <div>
-        <p style="color:rgba(255,255,255,.6);font-size:13px;margin-bottom:10px;text-align:left;">Select Size</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
-          <button type="button" class="size-btn" data-size="XXS">XXS</button>
-          <button type="button" class="size-btn" data-size="XS">XS</button>
-          <button type="button" class="size-btn" data-size="S">S</button>
-          <button type="button" class="size-btn" data-size="M">M</button>
-          <button type="button" class="size-btn" data-size="L">L</button>
-          <button type="button" class="size-btn" data-size="XL">XL</button>
-          <button type="button" class="size-btn" data-size="XXL">XXL</button>
-        </div>
+  <main id="main" tabindex="-1" aria-busy="true">
+    <!-- Loading placeholder: replaced as soon as the page content arrives. -->
+    <div class="skeleton skeleton-hero" aria-hidden="true"></div>
+    <div class="container section" aria-hidden="true">
+      <div class="skeleton skeleton-title"></div>
+      <div class="skeleton skeleton-line"></div>
+      <div class="skeleton skeleton-line" style="width:80%"></div>
+      <div class="grid" style="margin-top:2rem"><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div></div>
+    </div>
+    <noscript>
+      <div class="container section">
+        <h1>Club Merch</h1>
+        <p>This website needs JavaScript turned on to show the latest club information.
+           You can email us at <a href="mailto:secretary.ccvc@gmail.com">secretary.ccvc@gmail.com</a>.</p>
       </div>
-
-      <input class="form-input" style="background:transparent;border:2px solid rgba(255,255,255,.35);color:#fff;"
-             type="text" name="details" placeholder="Extra details (e.g. jersey name &amp; number)">
-
-      <button type="submit" class="modal-submit">Submit Request</button>
-    </form>
-  </div>
-</div>
-
-<div id="footer-placeholder"></div>
-
-<!-- Size btn styles (small enough to keep inline) -->
-<style>
-  .size-btn {
-    padding: 8px 14px; border-radius: 6px;
-    border: 2px solid rgba(255,255,255,.35); background: transparent;
-    color: #fff; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px;
-    cursor: pointer; transition: .2s;
-  }
-  .size-btn:hover, .size-btn.selected {
-    background: var(--gold); border-color: var(--gold); color: var(--navy);
-  }
-</style>
-
-<script src="js/global.js"></script>
-<script src="js/merch.js"></script>
+    </noscript>
+  </main>
+  <div id="site-footer"></div>
 </body>
 </html>

@@ -1,0 +1,27 @@
+{
+  "extraKnownMarketplaces": {
+    "claude-dev-toolkit": {
+      "source": {
+        "source": "github",
+        "repo": "LakasTheLlama/claude-dev-toolkit"
+      }
+    },
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "dev-toolkit@claude-dev-toolkit": true
+  },
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)"
+    ]
+  }
+}

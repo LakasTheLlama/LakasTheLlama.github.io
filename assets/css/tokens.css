@@ -1,0 +1,71 @@
+/* =============================================================================
+   Design tokens
+   -----------------------------------------------------------------------------
+   The five --c-* colours are the club theme. They're the defaults here and are
+   overwritten at runtime from the admin "Theme" panel (settings.theme). Every
+   other colour on the site is DERIVED from them, so changing one colour keeps
+   the whole site consistent. Never hard-code a colour elsewhere.
+   ============================================================================= */
+:root {
+  /* ---- Club theme (editable in admin) ---- */
+  --c-primary: #1E4FD8;     /* club blue: links, highlights on light backgrounds */
+  --c-dark: #0B1A3A;        /* navy: nav, heroes, dark sections, footer */
+  --c-accent: #F5C400;      /* gold: main buttons, highlights on dark backgrounds */
+  --c-bg: #FFFFFF;          /* page background */
+  --c-text: #14213D;        /* body text */
+
+  /* ---- Derived (don't edit) ---- */
+  --c-dark-2: color-mix(in srgb, var(--c-dark) 82%, var(--c-primary));
+  --c-dark-3: color-mix(in srgb, var(--c-dark) 70%, white);
+  --c-surface: color-mix(in srgb, var(--c-dark) 4%, var(--c-bg));
+  --c-surface-2: color-mix(in srgb, var(--c-dark) 8%, var(--c-bg));
+  --c-border: color-mix(in srgb, var(--c-text) 13%, var(--c-bg));
+  --c-muted: color-mix(in srgb, var(--c-text) 72%, var(--c-bg));
+  --c-on-dark: #FFFFFF;
+  --c-on-dark-muted: color-mix(in srgb, white 74%, var(--c-dark));
+  --c-on-accent: var(--c-dark);
+  --c-on-primary: #FFFFFF;
+  --c-primary-soft: color-mix(in srgb, var(--c-primary) 10%, var(--c-bg));
+  --c-accent-soft: color-mix(in srgb, var(--c-accent) 22%, var(--c-bg));
+  --c-success: #157F3B;
+  --c-success-soft: #E7F6EC;
+  --c-danger: #B42318;
+  --c-danger-soft: #FDECEA;
+  --c-focus: var(--c-primary);
+
+  /* ---- Social brand colours (icon circles only; all pass 3:1 with white) ---- */
+  --brand-youtube: #D90000;
+  --brand-instagram: #C1358A;
+  --brand-facebook: #1877F2;
+  --brand-whatsapp: #128C4A;
+
+  /* ---- Type ---- */
+  --font-head: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', system-ui, sans-serif;
+  --font-body: 'Barlow', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-base: 1.0625rem;
+  --fs-lg: 1.1875rem;
+  --fs-h3: clamp(1.35rem, 1.1rem + 0.8vw, 1.6rem);
+  --fs-h2: clamp(2rem, 1.5rem + 2.2vw, 3rem);
+  --fs-h1: clamp(2.6rem, 1.6rem + 4.6vw, 5rem);
+
+  /* ---- Space & shape ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --section-pad: clamp(3.5rem, 2rem + 6vw, 6rem);
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+  --max-w: 72rem;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgb(11 26 58 / 0.06), 0 6px 20px rgb(11 26 58 / 0.07);
+  --shadow-lg: 0 10px 40px rgb(11 26 58 / 0.18);
+  --nav-h: 4rem;
+  --ticker-h: 2.25rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

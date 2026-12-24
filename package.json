@@ -1,0 +1,10 @@
+{
+  "name": "ccvc-website",
+  "private": true,
+  "description": "Central Coast Volleyball Club website. No build step: this file only exists to run tests.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:db": "bash supabase/tests/run.sh"
+  }
+}
