@@ -21,8 +21,8 @@ export const CONFIG = {
      While these are blank the site runs in DEMO MODE using the sample content
      in assets/data/demo/, and the admin area explains how to connect.
      ------------------------------------------------------------------------- */
-  supabaseUrl: '',
-  supabaseAnonKey: '',
+  supabaseUrl: 'https://guhlhyptxqfrjcigcrys.supabase.co',
+  supabaseAnonKey: 'sb_publishable_oL1607XI-UsLNiEU9QHQ1g_Uu_Yokl0',
 
   /* ---------------------------------------------------------------------------
      2. CONTACT FORM
